@@ -1,5 +1,15 @@
 [
   {
+    "slug": "category-test",
+    "title": "Category Test",
+    "category": "customer-projects",
+    "location": "Ojochal, Costa Rica",
+    "description": "Temporary gallery to verify category selection and public gallery filtering.",
+    "url": "/gallery/properties/category-test/",
+    "cover": "/gallery/properties/test-property/1796006691662-1-img-jpg.jpg",
+    "updated": "2026-12-02T00:00:00.000Z"
+  },
+  {
     "slug": "test-property",
     "title": "test property",
     "location": "Ojochal Costa Rica",
