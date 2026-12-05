@@ -15,7 +15,7 @@ function render(items){
  root.innerHTML=items.map(x=>{
   const category=labels[x.category]?x.category:"customer-projects";
   const cover=String(x.cover||"");
-  const safeCover=(cover.startsWith("/")||/^https?:\\/\\//i.test(cover))?cover:"";
+  const safeCover=(cover.startsWith("/")||cover.startsWith("http://")||cover.startsWith("https://"))?cover:"";
   const url=String(x.url||safeCover||"#");
   return '<article class="card" data-category="'+category+'"><img loading="lazy" src="'+esc(safeCover)+'" alt="'+esc(x.title||"Gallery sample")+'" onerror="this.onerror=null;this.src=\''+samples[0].cover+'\'"><div class="content"><span class="category">'+esc(labels[category])+'</span><h2>'+esc(x.title||"Gallery sample")+'</h2><p class="muted">'+esc(x.location||"")+'</p><p>'+esc(x.description||"")+'</p><a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener">View sample photo</a></div></article>';
  }).join("");
