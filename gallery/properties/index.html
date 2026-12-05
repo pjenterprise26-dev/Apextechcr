@@ -7,8 +7,10 @@ fetch("./catalog.json").then(r=>r.ok?r.json():[]).then(items=>{
  if(!Array.isArray(items))items=[];
  empty.style.display=items.length?"none":"block";
  root.innerHTML=items.map(x=>{
- const url=String(x.url||"").startsWith("/")?x.url:"#";
- const cover=String(x.cover||"").startsWith("/")?x.cover:"";
+ const cover=String(x.cover||"");
+ const safeCover=(cover.startsWith("/")||/^https?:\\/\\//i.test(cover))?cover:"";
+ const rawUrl=String(x.url||"");
+ const url=(rawUrl.startsWith("/")||/^https?:\\/\\//i.test(rawUrl))?rawUrl:(safeCover||"#");
  const category=categoryOf(x);
  return '<article class="card" data-category="'+category+'"><img loading="lazy" src="'+esc(cover)+'" alt="'+esc(x.title||"Property gallery")+'"><div class="content"><span class="category">'+esc(labels[category])+'</span><h2>'+esc(x.title||"Property")+'</h2><p class="muted">'+esc(x.location||"") + '</p><p>'+esc(x.description||"")+'</p><a class="btn" href="'+esc(url)+'">View gallery</a></div></article>';
  }).join("");
