@@ -4,10 +4,10 @@
     "title": "Category Test",
     "category": "customer-projects",
     "location": "Ojochal, Costa Rica",
-    "description": "Temporary gallery to verify category selection and public gallery filtering.",
+    "description": "Temporary stock-photo test gallery to verify image display and gallery rendering.",
     "url": "/gallery/properties/category-test/",
-    "cover": "/gallery/properties/test-property/1796006691662-1-img-jpg.jpg",
-    "updated": "2026-12-02T00:00:00.000Z"
+    "cover": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+    "updated": "2026-12-04T00:00:00.000Z"
   },
   {
     "slug": "test-property",
