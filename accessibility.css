@@ -13,3 +13,16 @@ html.a11y-contrast{filter:contrast(1.35)}
 html.a11y-links a:not(.btn){text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px}
 @media(max-width:560px){.a11y-launch{left:12px;bottom:14px;width:50px;height:50px}.a11y-panel{left:12px;bottom:74px}}
 @media(prefers-reduced-motion:reduce){.a11y-panel,.a11y-launch{transition:none!important;animation:none!important}}
+
+/* Site-wide keyboard visibility and comfortable mobile navigation targets */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+ outline:3px solid #ffdf55;
+ outline-offset:3px;
+}
+.mobile a{min-height:44px;display:flex;align-items:center;padding:9px 4px}
+html{scroll-padding-top:96px}
+[id]{scroll-margin-top:96px}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
