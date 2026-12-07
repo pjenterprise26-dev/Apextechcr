@@ -39,4 +39,4 @@ header,footer{background:#010812;border-bottom:1px solid #16d9ff55}header{paddin
 <script>
 document.getElementById('share').addEventListener('click',async function(e){e.preventDefault();const url=location.href;if(navigator.share){try{await navigator.share({title:document.title,url});}catch(err){}}else if(navigator.clipboard){await navigator.clipboard.writeText(url);this.textContent='Link copied!';}else{prompt('Copy this property link:',url);}});
 </script>
-</body></html>
+<script src="/accessibility.js" defer></script></body></html>
