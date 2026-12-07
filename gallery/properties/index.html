@@ -25,4 +25,4 @@ function render(items){
 }
 render([]);
 fetch("./catalog.json").then(r=>r.ok?r.json():null).then(items=>{if(Array.isArray(items))render(items)}).catch(()=>{});
-</script></body></html>
+</script><script src="/accessibility.js" defer></script></body></html>
