@@ -119,4 +119,4 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cyan,#16d9ff);outli
 const m=document.getElementById('menuButton'),l=document.getElementById('mobileLinks');
 m.addEventListener('click',()=>{const open=l.classList.toggle('open');m.setAttribute('aria-expanded',String(open));m.setAttribute('aria-label',open?'Close menu':'Open menu');m.textContent=open?'×':'☰'});l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{l.classList.remove('open');m.setAttribute('aria-expanded','false');m.setAttribute('aria-label','Open menu');m.textContent='☰'}));
 document.getElementById('languageToggle').addEventListener('click',()=>{location.href='/es/'});
-</script></body></html>
+</script><script src="/accessibility.js" defer></script></body></html>
