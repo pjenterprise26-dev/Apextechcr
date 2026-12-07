@@ -7,12 +7,12 @@
  const skip=document.createElement('a');skip.className='a11y-skip';skip.href='#main';skip.textContent=spanish?'Saltar al contenido':'Skip to content';document.body.prepend(skip);
  const main=document.querySelector('main');if(main&&!main.id)main.id='main';
  const launch=document.createElement('button');launch.type='button';launch.className='a11y-launch';launch.textContent='A';launch.setAttribute('aria-label',labels.open);launch.setAttribute('aria-expanded','false');launch.setAttribute('aria-controls','a11yPanel');
- const panel=document.createElement('section');panel.className='a11y-panel';panel.id='a11yPanel';panel.hidden=true;panel.setAttribute('aria-labelledby','a11yTitle');
+ const panel=document.createElement('section');panel.className='a11y-panel';panel.id='a11yPanel';panel.hidden=true;panel.setAttribute('aria-labelledby','a11yTitle');panel.setAttribute('role','region');panel.setAttribute('aria-label',labels.title);
  panel.innerHTML='<h2 id="a11yTitle"></h2><div class="a11y-actions"><button type="button" data-action="normal"></button><button type="button" data-action="large"></button><button type="button" data-action="larger"></button><button type="button" data-action="contrast" aria-pressed="false"></button><button type="button" data-action="links" aria-pressed="false"></button><button type="button" data-action="font" aria-pressed="false"></button><button type="button" data-action="targets" aria-pressed="false"></button><button type="button" data-action="motion" aria-pressed="false"></button></div><div class="a11y-speech"><button type="button" data-speech="listen"></button><button type="button" data-speech="pause"></button><button type="button" data-speech="stop"></button></div><p class="a11y-status" role="status" aria-live="polite"></p><button type="button" class="a11y-reset" data-action="reset"></button><button type="button" class="a11y-close"></button>';
  panel.querySelector('h2').textContent=labels.title;
  Object.keys(labels).forEach(k=>{const b=panel.querySelector('[data-action="'+k+'"],[data-speech="'+k+'"]');if(b)b.textContent=labels[k]});
  panel.querySelector('.a11y-close').textContent=labels.close;
- document.body.append(launch,panel);
+ document.body.insertBefore(panel,document.body.firstChild);document.body.insertBefore(launch,panel);document.body.insertBefore(skip,launch);
  const classes=['a11y-large','a11y-larger','a11y-contrast','a11y-links','a11y-font','a11y-targets','a11y-reduced-motion'];
  function state(){try{return JSON.parse(localStorage.getItem('apex-a11y')||'{}')}catch(e){return {}}}
  function apply(){
@@ -27,7 +27,7 @@
  apply();
  launch.addEventListener('click',()=>{panel.hidden=!panel.hidden;launch.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)panel.querySelector('button').focus()});
  function speechStatus(t){panel.querySelector('.a11y-status').textContent=t||''}
- function stopSpeech(){if('speechSynthesis'in window)window.speechSynthesis.cancel();speechStatus('')}
+ function stopSpeech(){if('speechSynthesis'in window)window.speechSynthesis.cancel();const p=panel.querySelector('[data-speech="pause"]');if(p){p.textContent=labels.pause;p.setAttribute('aria-label',labels.pause)}speechStatus('')}
  function speak(){
   if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){speechStatus(labels.unsupported);return}
   stopSpeech();
@@ -51,8 +51,8 @@
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.speech){
    const a=b.dataset.speech;
-   if(a==='listen')speak();
-   if(a==='pause'&&'speechSynthesis'in window){if(window.speechSynthesis.paused){window.speechSynthesis.resume();speechStatus(spanish?'Lectura en curso':'Reading');}else{window.speechSynthesis.pause();speechStatus(spanish?'Lectura pausada':'Reading paused');}}
+   if(a==='listen'){panel.querySelector('[data-speech="pause"]').textContent=labels.pause;panel.querySelector('[data-speech="pause"]').setAttribute('aria-label',labels.pause);speak();}
+   if(a==='pause'&&'speechSynthesis'in window){if(window.speechSynthesis.paused){window.speechSynthesis.resume();b.textContent=labels.pause;b.setAttribute('aria-label',labels.pause);speechStatus(spanish?'Lectura en curso':'Reading');}else{window.speechSynthesis.pause();b.textContent=labels.resume;b.setAttribute('aria-label',labels.resume);speechStatus(spanish?'Lectura pausada':'Reading paused');}}
    if(a==='stop')stopSpeech();
    return;
   }
